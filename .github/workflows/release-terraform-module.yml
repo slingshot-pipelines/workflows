@@ -1,0 +1,82 @@
+name: release-terraform-module
+
+on:
+  workflow_call:
+    inputs:
+      COMPONENT:
+        type: string
+        required: true
+    secrets:
+      WRITER_APP_CLIENT_ID:
+        required: false
+      WRITER_APP_PRIVATE_KEY:
+        required: false
+
+permissions:
+  contents: write
+  pull-requests: read
+  id-token: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+
+  detect-changes:
+    name: (${{ inputs.COMPONENT }}) detect-changes
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.paths-filter.outputs.module }}
+      tag-prefix: ${{ steps.component-fields.outputs.tag-prefix }}
+    steps:
+      -
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      -
+        name: Get component info
+        id: component-info
+        uses: slingshot-pipelines/action-component-info@v1
+        with:
+          component: ${{ inputs.COMPONENT }}
+      -
+        name: Extract module path glob and tag prefix
+        id: component-fields
+        env:
+          COMPONENT_INFO: ${{ steps.component-info.outputs.info }}
+        run: |
+          # path defaults to the repository root
+          COMPONENT_PATH=$(echo "$COMPONENT_INFO" | jq -rc '.path // "."')
+
+          # Glob matching everything under the module
+          if [[ "$COMPONENT_PATH" == "." ]]; then
+            PATH_GLOB='**'
+          else
+            PATH_GLOB="${COMPONENT_PATH%/}/**"
+          fi
+
+          TAG_PREFIX=$(echo "$COMPONENT_INFO" | jq -rc '.["tag-prefix"] // "v"')
+
+          echo "path-glob=$PATH_GLOB" | tee -a "$GITHUB_OUTPUT"
+          echo "tag-prefix=$TAG_PREFIX" | tee -a "$GITHUB_OUTPUT"
+      -
+        uses: dorny/paths-filter@v4
+        id: paths-filter
+        with:
+          filters: |
+            module:
+              - '${{ steps.component-fields.outputs.path-glob }}'
+
+  tag-and-push:
+    needs: detect-changes
+    if: ${{ needs.detect-changes.outputs.changed == 'true' }}
+    name: tag-and-push
+    uses: slingshot-pipelines/workflows/.github/workflows/tag-and-release.yml@tag-and-release/v0
+    with:
+      JOB_NAME: (${{ inputs.COMPONENT }}) tag-and-push
+      TAG_PREFIX: ${{ needs.detect-changes.outputs.tag-prefix }}
+      FLOATING_TAGS: true
+    secrets:
+      APP_CLIENT_ID: ${{ secrets.WRITER_APP_CLIENT_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.WRITER_APP_PRIVATE_KEY }}
