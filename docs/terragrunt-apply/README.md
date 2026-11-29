@@ -31,11 +31,13 @@ than invoked directly.
 
 <!-- AUTO-DOC-SECRETS:START - Do not remove or modify this section -->
 
-|         SECRET         | REQUIRED |                                                     DESCRIPTION                                                     |
-|------------------------|----------|---------------------------------------------------------------------------------------------------------------------|
-|  READER_APP_CLIENT_ID  |  false   |                   The client ID of the GitHub <br>App used to read from private <br>repositories                    |
-| READER_APP_PRIVATE_KEY |  false   |                  The private key of the GitHub <br>App used to read from private <br>repositories                   |
-|    SLACK_BOT_TOKEN     |  false   | If set (along with the SLACK_CHANNEL input), a Slack message <br>announcing the deployment result will be <br>sent  |
+|              SECRET              | REQUIRED |                                                     DESCRIPTION                                                     |
+|----------------------------------|----------|---------------------------------------------------------------------------------------------------------------------|
+|       READER_APP_CLIENT_ID       |  false   |                   The client ID of the GitHub <br>App used to read from private <br>repositories                    |
+|      READER_APP_PRIVATE_KEY      |  false   |                  The private key of the GitHub <br>App used to read from private <br>repositories                   |
+|         SLACK_BOT_TOKEN          |  false   | If set (along with the SLACK_CHANNEL input), a Slack message <br>announcing the deployment result will be <br>sent  |
+|  TERRAFORM_GITHUB_APP_CLIENT_ID  |  false   |              The client ID of the GitHub <br>App used to authenticate Terraform's GitHub <br>provider               |
+| TERRAFORM_GITHUB_APP_PRIVATE_KEY |  false   |             The private key of the GitHub <br>App used to authenticate Terraform's GitHub <br>provider              |
 
 <!-- AUTO-DOC-SECRETS:END -->
 

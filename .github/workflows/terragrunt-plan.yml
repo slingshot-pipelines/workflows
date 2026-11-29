@@ -36,6 +36,12 @@ on:
       READER_APP_PRIVATE_KEY:
         required: false
         description: The private key of the GitHub App used to read from private repositories
+      TERRAFORM_GITHUB_APP_CLIENT_ID:
+        required: false
+        description: The client ID of the GitHub App used to authenticate Terraform's GitHub provider
+      TERRAFORM_GITHUB_APP_PRIVATE_KEY:
+        required: false
+        description: The private key of the GitHub App used to authenticate Terraform's GitHub provider
 
 permissions:
   contents: read
@@ -113,6 +119,15 @@ jobs:
           role-to-assume: ${{ steps.stack-info.outputs.assume-role-arn }}
           aws-region: us-east-1
       -
+        name: Fetch GitHub provider token
+        id: fetch-terraform-app-token
+        uses: slingshot-pipelines/action-optional-app-token@v0
+        with:
+          CLIENT_ID: ${{ secrets.TERRAFORM_GITHUB_APP_CLIENT_ID }}
+          PRIVATE_KEY: ${{ secrets.TERRAFORM_GITHUB_APP_PRIVATE_KEY }}
+          OWNER: ${{ github.repository_owner }}
+          REPOSITORIES: ''
+      -
         name: Check for build cache inputs
         id: check-build-cache-inputs
         env:
@@ -143,6 +158,8 @@ jobs:
         env:
           PIPELINE_PROJECT: ${{ steps.extract-component-project.outputs.project }}
           PIPELINE_COMPONENT: ${{ inputs.COMPONENT }}
+          GITHUB_TOKEN: ${{ steps.fetch-terraform-app-token.outputs.token || '' }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
           TG_LOG_CUSTOM_FORMAT: "%level(case=upper,width=6,color=preset,suffix=' ')%prefix(path=short-relative,color=gradient,prefix='[',suffix='] ')%msg(path=relative)"
         with:
           working-directory: ${{ inputs.STACKS_DIR }}/${{ matrix.STACK }}

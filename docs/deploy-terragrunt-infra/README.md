@@ -28,11 +28,13 @@ available during apply.
 
 <!-- AUTO-DOC-SECRETS:START - Do not remove or modify this section -->
 
-|         SECRET         | REQUIRED |                                                     DESCRIPTION                                                     |
-|------------------------|----------|---------------------------------------------------------------------------------------------------------------------|
-|  READER_APP_CLIENT_ID  |  false   |                                                                                                                     |
-| READER_APP_PRIVATE_KEY |  false   |                                                                                                                     |
-|    SLACK_BOT_TOKEN     |  false   | If set (along with the SLACK_CHANNEL input), a Slack message <br>announcing the deployment result will be <br>sent  |
+|              SECRET              | REQUIRED |                                                     DESCRIPTION                                                     |
+|----------------------------------|----------|---------------------------------------------------------------------------------------------------------------------|
+|       READER_APP_CLIENT_ID       |  false   |                                                                                                                     |
+|      READER_APP_PRIVATE_KEY      |  false   |                                                                                                                     |
+|         SLACK_BOT_TOKEN          |  false   | If set (along with the SLACK_CHANNEL input), a Slack message <br>announcing the deployment result will be <br>sent  |
+|  TERRAFORM_GITHUB_APP_CLIENT_ID  |  false   |                                                                                                                     |
+| TERRAFORM_GITHUB_APP_PRIVATE_KEY |  false   |                                                                                                                     |
 
 <!-- AUTO-DOC-SECRETS:END -->
 
