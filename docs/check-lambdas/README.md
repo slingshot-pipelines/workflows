@@ -6,11 +6,11 @@ Workflow definition: [check-lambdas.yml](https://github.com/slingshot-pipelines/
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
-|--------------------|--------|----------|---------|-------------|
-|     COMPONENTS     | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |  false   |  latest |             |
-| TERRAGRUNT_VERSION | string |  false   |  latest |             |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   | DESCRIPTION |
+|--------------------|--------|----------|------------|-------------|
+|     COMPONENTS     | string |   true   |            |             |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |             |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 

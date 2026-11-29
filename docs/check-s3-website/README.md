@@ -17,11 +17,11 @@ since the website files are uploaded by the infrastructure.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
-|--------------------|--------|----------|---------|-------------|
-|     COMPONENT      | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |  false   |  latest |             |
-| TERRAGRUNT_VERSION | string |  false   |  latest |             |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   | DESCRIPTION |
+|--------------------|--------|----------|------------|-------------|
+|     COMPONENT      | string |   true   |            |             |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |             |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
