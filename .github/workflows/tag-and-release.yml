@@ -13,6 +13,11 @@ on:
         type: boolean
         required: false
         default: false
+      RELEASE:
+        description: Publish a GitHub release for the tag. If false, the tag is still created and pushed
+        type: boolean
+        required: false
+        default: true
     secrets:
       APP_CLIENT_ID:
         required: false
@@ -58,7 +63,7 @@ jobs:
           GITHUB_TOKEN: ${{ steps.fetch-app-token.outputs.token || github.token }}
         with:
           tag: ${{ steps.next-version.outputs.next-patch-tag }}
-          release: true
+          release: ${{ inputs.RELEASE }}
       -
         name: Tag and push (minor version)
         if: inputs.FLOATING_TAGS

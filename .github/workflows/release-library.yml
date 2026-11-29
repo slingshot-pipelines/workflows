@@ -46,6 +46,19 @@ jobs:
         with:
           component: ${{ inputs.COMPONENT }}
       -
+        name: Check release flag
+        id: check-release
+        env:
+          COMPONENT_INFO: ${{ steps.component-info.outputs.info }}
+        run: |
+          # Releasing is on by default; only an explicit false opts out
+          RELEASE=$(echo "$COMPONENT_INFO" | jq -rc 'if .release == false then "false" else "true" end')
+          if [[ "$RELEASE" == "false" ]]; then
+            echo "Component '${{ inputs.COMPONENT }}' has release=false, tagging without publishing a release"
+          fi
+
+          echo "release=$RELEASE" | tee -a "$GITHUB_OUTPUT"
+      -
         name: Pick tag prefix
         id: pick-tag-prefix
         env:
@@ -71,4 +84,4 @@ jobs:
           GITHUB_TOKEN: ${{ steps.fetch-app-token.outputs.token || github.token }}
         with:
           tag: ${{ steps.next-version.outputs.next-patch-tag }}
-          release: true
+          release: ${{ steps.check-release.outputs.release }}

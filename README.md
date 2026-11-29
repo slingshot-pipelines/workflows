@@ -482,6 +482,54 @@ No outputs.
 
 <summary>
 
+### check-terraform-module
+</summary>
+
+
+Workflow definition: [check-terraform-module.yml](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/check-terraform-module.yml)
+
+Lints a single Terraform module for a component using the specified Terraform and
+Terragrunt versions.
+It resolves the module directory from component metadata and formats the module,
+regenerates its docs, and commits any changes.
+Use this workflow to catch module-level issues before the module is tagged and released.
+
+## Inputs
+
+<!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
+
+|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
+|--------------------|--------|----------|---------|-------------|
+|     COMPONENT      | string |   true   |         |             |
+| TERRAFORM_VERSION  | string |   true   |         |             |
+| TERRAGRUNT_VERSION | string |   true   |         |             |
+
+<!-- AUTO-DOC-INPUT:END -->
+
+
+## Secrets
+
+<!-- AUTO-DOC-SECRETS:START - Do not remove or modify this section -->
+
+|         SECRET         | REQUIRED | DESCRIPTION |
+|------------------------|----------|-------------|
+|  WRITER_APP_CLIENT_ID  |  false   |             |
+| WRITER_APP_PRIVATE_KEY |  false   |             |
+
+<!-- AUTO-DOC-SECRETS:END -->
+
+
+## Outputs
+
+<!-- AUTO-DOC-OUTPUT:START - Do not remove or modify this section -->
+No outputs.
+<!-- AUTO-DOC-OUTPUT:END -->
+
+</details>
+<details>
+
+<summary>
+
 ### check-terraform-modules
 </summary>
 
@@ -917,6 +965,53 @@ No outputs.
 
 <summary>
 
+### release-terraform-module
+</summary>
+
+
+Workflow definition: [release-terraform-module.yml](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/release-terraform-module.yml)
+
+Tags and releases a single Terraform module component.
+When files under the component's `path` (default: the repository root) changed, it tags the module with a semver patch
+release and floating major/minor tags via `tag-and-release`.
+The tag prefix comes from the component's optional `tag-prefix` field, which defaults to `v`.
+Use this workflow to publish new module versions that consumers can pin in their
+Terraform or Terragrunt configurations.
+
+## Inputs
+
+<!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
+
+|   INPUT   |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
+|-----------|--------|----------|---------|-------------|
+| COMPONENT | string |   true   |         |             |
+
+<!-- AUTO-DOC-INPUT:END -->
+
+
+## Secrets
+
+<!-- AUTO-DOC-SECRETS:START - Do not remove or modify this section -->
+
+|         SECRET         | REQUIRED | DESCRIPTION |
+|------------------------|----------|-------------|
+|  WRITER_APP_CLIENT_ID  |  false   |             |
+| WRITER_APP_PRIVATE_KEY |  false   |             |
+
+<!-- AUTO-DOC-SECRETS:END -->
+
+
+## Outputs
+
+<!-- AUTO-DOC-OUTPUT:START - Do not remove or modify this section -->
+No outputs.
+<!-- AUTO-DOC-OUTPUT:END -->
+
+</details>
+<details>
+
+<summary>
+
 ### release-terraform-modules
 </summary>
 
@@ -983,11 +1078,12 @@ call this workflow internally.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|     INPUT     |  TYPE   | REQUIRED | DEFAULT | DESCRIPTION |
-|---------------|---------|----------|---------|-------------|
-| FLOATING_TAGS | boolean |  false   | `false` |             |
-|   JOB_NAME    | string  |   true   |         |             |
-|  TAG_PREFIX   | string  |   true   |         |             |
+|     INPUT     |  TYPE   | REQUIRED | DEFAULT |                                         DESCRIPTION                                          |
+|---------------|---------|----------|---------|----------------------------------------------------------------------------------------------|
+| FLOATING_TAGS | boolean |  false   | `false` |                                                                                              |
+|   JOB_NAME    | string  |   true   |         |                                                                                              |
+|    RELEASE    | boolean |  false   | `true`  | Publish a GitHub release for the <br>tag. If false, the tag is <br>still created and pushed  |
+|  TAG_PREFIX   | string  |   true   |         |                                                                                              |
 
 <!-- AUTO-DOC-INPUT:END -->
 
