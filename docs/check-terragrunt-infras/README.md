@@ -19,14 +19,15 @@ Workflow definition: [check-terragrunt-infras.yml](https://github.com/slingshot-
 
 <!-- AUTO-DOC-SECRETS:START - Do not remove or modify this section -->
 
-|              SECRET              | REQUIRED | DESCRIPTION |
-|----------------------------------|----------|-------------|
-|       READER_APP_CLIENT_ID       |  false   |             |
-|      READER_APP_PRIVATE_KEY      |  false   |             |
-|  TERRAFORM_GITHUB_APP_CLIENT_ID  |  false   |             |
-| TERRAFORM_GITHUB_APP_PRIVATE_KEY |  false   |             |
-|       WRITER_APP_CLIENT_ID       |  false   |             |
-|      WRITER_APP_PRIVATE_KEY      |  false   |             |
+|                SECRET                | REQUIRED | DESCRIPTION |
+|--------------------------------------|----------|-------------|
+|         READER_APP_CLIENT_ID         |  false   |             |
+|        READER_APP_PRIVATE_KEY        |  false   |             |
+|       TERRAFORM_GITHUB_APP_ID        |  false   |             |
+| TERRAFORM_GITHUB_APP_INSTALLATION_ID |  false   |             |
+|   TERRAFORM_GITHUB_APP_PRIVATE_KEY   |  false   |             |
+|         WRITER_APP_CLIENT_ID         |  false   |             |
+|        WRITER_APP_PRIVATE_KEY        |  false   |             |
 
 <!-- AUTO-DOC-SECRETS:END -->
 

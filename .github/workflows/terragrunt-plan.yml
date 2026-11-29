@@ -36,12 +36,15 @@ on:
       READER_APP_PRIVATE_KEY:
         required: false
         description: The private key of the GitHub App used to read from private repositories
-      TERRAFORM_GITHUB_APP_CLIENT_ID:
+      TERRAFORM_GITHUB_APP_ID:
         required: false
-        description: The client ID of the GitHub App used to authenticate Terraform's GitHub provider
+        description: The ID of the GitHub App used to authenticate Terraform's GitHub provider
+      TERRAFORM_GITHUB_APP_INSTALLATION_ID:
+        required: false
+        description: The installation ID of the GitHub App used to authenticate Terraform's GitHub provider
       TERRAFORM_GITHUB_APP_PRIVATE_KEY:
         required: false
-        description: The private key of the GitHub App used to authenticate Terraform's GitHub provider
+        description: The private key (PEM contents) of the GitHub App used to authenticate Terraform's GitHub provider
 
 permissions:
   contents: read
@@ -119,15 +122,6 @@ jobs:
           role-to-assume: ${{ steps.stack-info.outputs.assume-role-arn }}
           aws-region: us-east-1
       -
-        name: Fetch GitHub provider token
-        id: fetch-terraform-app-token
-        uses: slingshot-pipelines/action-optional-app-token@v0
-        with:
-          CLIENT_ID: ${{ secrets.TERRAFORM_GITHUB_APP_CLIENT_ID }}
-          PRIVATE_KEY: ${{ secrets.TERRAFORM_GITHUB_APP_PRIVATE_KEY }}
-          OWNER: ${{ github.repository_owner }}
-          REPOSITORIES: ''
-      -
         name: Check for build cache inputs
         id: check-build-cache-inputs
         env:
@@ -158,8 +152,11 @@ jobs:
         env:
           PIPELINE_PROJECT: ${{ steps.extract-component-project.outputs.project }}
           PIPELINE_COMPONENT: ${{ inputs.COMPONENT }}
-          GITHUB_TOKEN: ${{ steps.fetch-terraform-app-token.outputs.token || '' }}
           GITHUB_OWNER: ${{ github.repository_owner }}
+          GITHUB_AUTH_MODE: ${{ secrets.TERRAFORM_GITHUB_APP_ID != '' && 'app' || '' }}
+          GITHUB_APP_ID: ${{ secrets.TERRAFORM_GITHUB_APP_ID }}
+          GITHUB_APP_INSTALLATION_ID: ${{ secrets.TERRAFORM_GITHUB_APP_INSTALLATION_ID }}
+          GITHUB_APP_PEM_FILE: ${{ secrets.TERRAFORM_GITHUB_APP_PRIVATE_KEY }}
           TG_LOG_CUSTOM_FORMAT: "%level(case=upper,width=6,color=preset,suffix=' ')%prefix(path=short-relative,color=gradient,prefix='[',suffix='] ')%msg(path=relative)"
         with:
           working-directory: ${{ inputs.STACKS_DIR }}/${{ matrix.STACK }}
