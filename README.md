@@ -395,24 +395,24 @@ Workflow definition: [check-s3-website.yml](https://github.com/slingshot-pipelin
 
 Runs CI checks for a static website component destined for S3/CloudFront hosting.
 It installs Node.js dependencies, optionally runs `make lint` and `make unit-test`
-if those targets exist, then builds the site with `npm run build`.
+if those targets exist, then builds the site with `make build`.
 Use this workflow to verify that a frontend component compiles successfully before
 deployment.
 
-If the component declares `subpaths`, the checks run in `subpaths.src`, the build
+The component must declare `subpaths`. The checks run in `subpaths.src`, the build
 output of `subpaths.build` is cached, and the Terragrunt infrastructure in
-`subpaths.infra` is also checked (lint and plan) with that build output available.
-`TERRAFORM_VERSION` and `TERRAGRUNT_VERSION` are required in that case.
+`subpaths.infra` is also checked (lint and plan) with that build output available,
+since the website files are uploaded by the infrastructure.
 
 ## Inputs
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT |                                          DESCRIPTION                                           |
-|--------------------|--------|----------|---------|------------------------------------------------------------------------------------------------|
-|     COMPONENT      | string |   true   |         |                                                                                                |
-| TERRAFORM_VERSION  | string |  false   |         | Required when the component declares `subpaths`, <br>since the infrastructure is then checked  |
-| TERRAGRUNT_VERSION | string |  false   |         | Required when the component declares `subpaths`, <br>since the infrastructure is then checked  |
+|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
+|--------------------|--------|----------|---------|-------------|
+|     COMPONENT      | string |   true   |         |             |
+| TERRAFORM_VERSION  | string |   true   |         |             |
+| TERRAGRUNT_VERSION | string |   true   |         |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -453,8 +453,8 @@ Workflow definition: [check-s3-websites.yml](https://github.com/slingshot-pipeli
 |       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
 |--------------------|--------|----------|---------|-------------|
 |     COMPONENTS     | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |  false   |         |             |
-| TERRAGRUNT_VERSION | string |  false   |         |             |
+| TERRAFORM_VERSION  | string |   true   |         |             |
+| TERRAGRUNT_VERSION | string |   true   |         |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -735,32 +735,32 @@ No outputs.
 
 Workflow definition: [deploy-s3-website.yml](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/deploy-s3-website.yml)
 
-Builds and deploys a static website component to S3 and invalidates its CloudFront
-distribution.
+Builds and deploys a static website component to S3 and CloudFront, entirely
+through its infrastructure.
 It builds the site (`make build`) with the environment-specific variables from
-`deployments/<environment>/deployment.yml`, caches the build output, syncs it to the
-configured S3 bucket with appropriate cache headers, and triggers a CloudFront cache
-invalidation.
+`deployments/<environment>/deployment.yml`, caches the build output, then applies the
+Terragrunt stacks in `subpaths.infra` for the environment with the build output
+available to them. The infrastructure uploads the files to the S3 bucket and invalidates
+the CloudFront cache when they change (see the
+[terraform-s3-website](https://github.com/slingshot-pipelines/terraform-s3-website)
+module), so the site can never be deployed before its infrastructure exists.
 
-If the component declares `subpaths`, the site is built in `subpaths.src` and the
-output of `subpaths.build` is uploaded. Before uploading, the Terragrunt stacks in
-`subpaths.infra` are applied for the environment, with the build output available to
-them, so a single component can create its infrastructure and deploy the site.
-Without `subpaths`, the source is the component path, the build output is `dist`, and
-no infrastructure is applied.
+The component must declare `subpaths`: the site is built in `subpaths.src`, the output
+of `subpaths.build` is made available to Terraform, and `subpaths.infra` holds the
+Terragrunt `units` and `stacks`.
 
 ## Inputs
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT |                                                                                                 DESCRIPTION                                                                                                 |
-|--------------------|--------|----------|---------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|     COMPONENT      | string |   true   |         |                                                                                                                                                                                                             |
-|    ENVIRONMENT     | string |   true   |         |                                                                                                                                                                                                             |
-|   SLACK_CHANNEL    | string |  false   |         | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the infrastructure deployment result will <br>be sent to this channel. Only <br>used when the component declares `subpaths`  |
-|        TAG         | string |   true   |         |                                                                                                                                                                                                             |
-| TERRAFORM_VERSION  | string |  false   |         |                                                       Required when the component declares `subpaths`, <br>since the infrastructure is then applied                                                         |
-| TERRAGRUNT_VERSION | string |  false   |         |                                                       Required when the component declares `subpaths`, <br>since the infrastructure is then applied                                                         |
+|       INPUT        |  TYPE  | REQUIRED | DEFAULT |                                                              DESCRIPTION                                                               |
+|--------------------|--------|----------|---------|----------------------------------------------------------------------------------------------------------------------------------------|
+|     COMPONENT      | string |   true   |         |                                                                                                                                        |
+|    ENVIRONMENT     | string |   true   |         |                                                                                                                                        |
+|   SLACK_CHANNEL    | string |  false   |         | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
+|        TAG         | string |   true   |         |                                                                                                                                        |
+| TERRAFORM_VERSION  | string |   true   |         |                                                                                                                                        |
+| TERRAGRUNT_VERSION | string |   true   |         |                                                                                                                                        |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -769,9 +769,9 @@ no infrastructure is applied.
 
 <!-- AUTO-DOC-SECRETS:START - Do not remove or modify this section -->
 
-|     SECRET      | REQUIRED |                                                            DESCRIPTION                                                             |
-|-----------------|----------|------------------------------------------------------------------------------------------------------------------------------------|
-| SLACK_BOT_TOKEN |  false   | If set (along with the SLACK_CHANNEL input), a Slack message <br>announcing the infrastructure deployment result will <br>be sent  |
+|     SECRET      | REQUIRED |                                                     DESCRIPTION                                                     |
+|-----------------|----------|---------------------------------------------------------------------------------------------------------------------|
+| SLACK_BOT_TOKEN |  false   | If set (along with the SLACK_CHANNEL input), a Slack message <br>announcing the deployment result will be <br>sent  |
 
 <!-- AUTO-DOC-SECRETS:END -->
 

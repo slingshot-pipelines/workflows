@@ -9,8 +9,8 @@ Workflow definition: [check-s3-websites.yml](https://github.com/slingshot-pipeli
 |       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
 |--------------------|--------|----------|---------|-------------|
 |     COMPONENTS     | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |  false   |         |             |
-| TERRAGRUNT_VERSION | string |  false   |         |             |
+| TERRAFORM_VERSION  | string |   true   |         |             |
+| TERRAGRUNT_VERSION | string |   true   |         |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 

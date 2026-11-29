@@ -9,12 +9,10 @@ on:
         required: true
       TERRAFORM_VERSION:
         type: string
-        required: false
-        description: Required when the component declares `subpaths`, since the infrastructure is then checked
+        required: true
       TERRAGRUNT_VERSION:
         type: string
-        required: false
-        description: Required when the component declares `subpaths`, since the infrastructure is then checked
+        required: true
     secrets:
       WRITER_APP_CLIENT_ID:
         required: false
@@ -35,7 +33,6 @@ jobs:
   lint-test-build:
     name: (${{ inputs.COMPONENT }}) lint-test-build
     outputs:
-      has-infra: ${{ steps.extract-component-info.outputs.has-infra }}
       build-cache-key: ${{ steps.pick-build-cache-params.outputs.cache-key }}
       build-cache-path: ${{ steps.pick-build-cache-params.outputs.cache-path }}
     runs-on: ubuntu-latest
@@ -62,8 +59,6 @@ jobs:
         id: extract-component-info
         env:
           COMPONENT_INFO: ${{ steps.component-info.outputs.info }}
-          TERRAFORM_VERSION: ${{ inputs.TERRAFORM_VERSION }}
-          TERRAGRUNT_VERSION: ${{ inputs.TERRAGRUNT_VERSION }}
         run: |
           COMPONENT_PATH=$(echo "$COMPONENT_INFO" | jq -rc '.path // ""')
           if [[ -z "$COMPONENT_PATH" ]]; then
@@ -73,27 +68,16 @@ jobs:
 
           echo "path=$COMPONENT_PATH" | tee -a "$GITHUB_OUTPUT"
 
-          HAS_SUBPATHS=$(echo "$COMPONENT_INFO" | jq -rc 'has("subpaths") and (.subpaths != null)')
-          if [[ "$HAS_SUBPATHS" == "true" ]]; then
-            SRC_SUBPATH=$(echo "$COMPONENT_INFO" | jq -rc '.subpaths.src // ""')
-            BUILD_SUBPATH=$(echo "$COMPONENT_INFO" | jq -rc '.subpaths.build // ""')
-            if [[ -z "$SRC_SUBPATH" || -z "$BUILD_SUBPATH" ]]; then
-              >&2 echo "Could not determine source and build subpaths"
-              exit 1
-            fi
-
-            if [[ -z "$TERRAFORM_VERSION" || -z "$TERRAGRUNT_VERSION" ]]; then
-              >&2 echo "TERRAFORM_VERSION and TERRAGRUNT_VERSION are required for components with subpaths"
-              exit 1
-            fi
-
-            SRC_PATH="$COMPONENT_PATH/$SRC_SUBPATH"
-            BUILD_PATH="$COMPONENT_PATH/$BUILD_SUBPATH"
-          else
-            # Without subpaths, the source is the component path and the build output is dist
-            SRC_PATH="$COMPONENT_PATH"
-            BUILD_PATH="$COMPONENT_PATH/dist"
+          SRC_SUBPATH=$(echo "$COMPONENT_INFO" | jq -rc '.subpaths.src // ""')
+          BUILD_SUBPATH=$(echo "$COMPONENT_INFO" | jq -rc '.subpaths.build // ""')
+          INFRA_SUBPATH=$(echo "$COMPONENT_INFO" | jq -rc '.subpaths.infra // ""')
+          if [[ -z "$SRC_SUBPATH" || -z "$BUILD_SUBPATH" || -z "$INFRA_SUBPATH" ]]; then
+            >&2 echo "Components of type s3-website must declare subpaths.src, subpaths.build and subpaths.infra"
+            exit 1
           fi
+
+          SRC_PATH="$COMPONENT_PATH/$SRC_SUBPATH"
+          BUILD_PATH="$COMPONENT_PATH/$BUILD_SUBPATH"
 
           # actions/setup-node doesn't support relative paths (e.g. when the
           # component path is "."), so resolve the source to an absolute path
@@ -103,7 +87,6 @@ jobs:
           {
             echo "src-path=$SRC_PATH";
             echo "build-path=$BUILD_PATH";
-            echo "has-infra=$HAS_SUBPATHS";
           } | tee -a "$GITHUB_OUTPUT"
       -
         name: Check Makefile targets
@@ -188,11 +171,10 @@ jobs:
         name: Build
         working-directory: ${{ steps.extract-component-info.outputs.src-path }}
         run: |
-          npm run build
+          make build
       -
         name: Pick build cache parameters
         id: pick-build-cache-params
-        if: ${{ steps.extract-component-info.outputs.has-infra == 'true' }}
         env:
           CACHE_KEY: ${{ inputs.COMPONENT }}-${{ github.run_id }}-${{ github.run_attempt }}
           CACHE_DIR: ${{ steps.extract-component-info.outputs.build-path }}
@@ -201,7 +183,6 @@ jobs:
           echo "cache-path=$CACHE_DIR" | tee -a "$GITHUB_OUTPUT"
       -
         name: Cache build output
-        if: ${{ steps.extract-component-info.outputs.has-infra == 'true' }}
         uses: actions/cache/save@v6
         with:
           key: ${{ steps.pick-build-cache-params.outputs.cache-key }}
@@ -211,7 +192,6 @@ jobs:
     name: (${{ inputs.COMPONENT }}) check-infra
     needs:
       - lint-test-build
-    if: ${{ needs.lint-test-build.outputs.has-infra == 'true' }}
     uses: slingshot-pipelines/workflows/.github/workflows/check-terragrunt-infra.yml@check-terragrunt-infra/v0
     with:
       TERRAFORM_VERSION: ${{ inputs.TERRAFORM_VERSION }}
