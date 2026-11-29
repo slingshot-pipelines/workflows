@@ -29,6 +29,7 @@ jobs:
     outputs:
       changed: ${{ steps.paths-filter.outputs.module }}
       tag-prefix: ${{ steps.component-fields.outputs.tag-prefix }}
+      release: ${{ steps.check-release.outputs.release }}
     steps:
       -
         uses: actions/checkout@v7
@@ -61,6 +62,19 @@ jobs:
           echo "path-glob=$PATH_GLOB" | tee -a "$GITHUB_OUTPUT"
           echo "tag-prefix=$TAG_PREFIX" | tee -a "$GITHUB_OUTPUT"
       -
+        name: Check release flag
+        id: check-release
+        env:
+          COMPONENT_INFO: ${{ steps.component-info.outputs.info }}
+        run: |
+          # Releasing is on by default; only an explicit false opts out
+          RELEASE=$(echo "$COMPONENT_INFO" | jq -rc 'if .release == false then "false" else "true" end')
+          if [[ "$RELEASE" == "false" ]]; then
+            echo "Component '${{ inputs.COMPONENT }}' has release=false, tagging without publishing a release"
+          fi
+
+          echo "release=$RELEASE" | tee -a "$GITHUB_OUTPUT"
+      -
         uses: dorny/paths-filter@v4
         id: paths-filter
         with:
@@ -77,6 +91,7 @@ jobs:
       JOB_NAME: (${{ inputs.COMPONENT }}) tag-and-push
       TAG_PREFIX: ${{ needs.detect-changes.outputs.tag-prefix }}
       FLOATING_TAGS: true
+      RELEASE: ${{ needs.detect-changes.outputs.release != 'false' }}
     secrets:
       APP_CLIENT_ID: ${{ secrets.WRITER_APP_CLIENT_ID }}
       APP_PRIVATE_KEY: ${{ secrets.WRITER_APP_PRIVATE_KEY }}
