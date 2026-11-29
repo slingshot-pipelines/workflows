@@ -32,6 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       modules: ${{ steps.modules.outputs.modules }}
+      release: ${{ steps.check-release.outputs.release }}
     steps:
       -
         uses: actions/checkout@v7
@@ -43,6 +44,19 @@ jobs:
         uses: slingshot-pipelines/action-component-info@v1
         with:
           component: ${{ inputs.COMPONENT }}
+      -
+        name: Check release flag
+        id: check-release
+        env:
+          COMPONENT_INFO: ${{ steps.component-info.outputs.info }}
+        run: |
+          # Releasing is on by default; only an explicit false opts out
+          RELEASE=$(echo "$COMPONENT_INFO" | jq -rc 'if .release == false then "false" else "true" end')
+          if [[ "$RELEASE" == "false" ]]; then
+            echo "Component '${{ inputs.COMPONENT }}' has release=false, tagging without publishing a release"
+          fi
+
+          echo "release=$RELEASE" | tee -a "$GITHUB_OUTPUT"
       -
         name: Extract modules path
         id: modules-dir
@@ -116,6 +130,7 @@ jobs:
       JOB_NAME: (${{ matrix.MODULE }}) tag-and-push
       TAG_PREFIX: ${{ matrix.MODULE }}/v
       FLOATING_TAGS: true
+      RELEASE: ${{ needs.detect-changes.outputs.release != 'false' }}
     secrets:
       APP_CLIENT_ID: ${{ secrets.WRITER_APP_CLIENT_ID }}
       APP_PRIVATE_KEY: ${{ secrets.WRITER_APP_PRIVATE_KEY }}

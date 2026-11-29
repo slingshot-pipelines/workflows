@@ -29,9 +29,29 @@ jobs:
     outputs:
       NEXT_ENVIRONMENT: ${{ steps.deployment-sequence.outputs.NEXT_ENVIRONMENT }}
       DONE: ${{ steps.deployment-sequence.outputs.DONE }}
+      RELEASE: ${{ steps.check-release.outputs.release }}
     steps:
       -
         uses: actions/checkout@v7
+      -
+        name: Parse component info
+        id: component-info
+        uses: slingshot-pipelines/action-component-info@v1
+        with:
+          component: ${{ inputs.COMPONENT }}
+      -
+        name: Check release flag
+        id: check-release
+        env:
+          COMPONENT_INFO: ${{ steps.component-info.outputs.info }}
+        run: |
+          # Releasing is on by default; only an explicit false opts out
+          RELEASE=$(echo "$COMPONENT_INFO" | jq -rc 'if .release == false then "false" else "true" end')
+          if [[ "$RELEASE" == "false" ]]; then
+            echo "Component '${{ inputs.COMPONENT }}' has release=false, tagging without publishing a release"
+          fi
+
+          echo "release=$RELEASE" | tee -a "$GITHUB_OUTPUT"
       -
         name: Parse deployment sequence
         id: deployment-sequence
@@ -78,7 +98,7 @@ jobs:
           GITHUB_TOKEN: ${{ steps.fetch-app-token.outputs.token || github.token }}
         with:
           tag: ${{ steps.next-version.outputs.next-patch-tag }}
-          release: true
+          release: ${{ needs.parse-deployment-sequence.outputs.RELEASE }}
           release-type: ${{ needs.parse-deployment-sequence.outputs.DONE == 'true' && 'release' || 'prerelease' }}
 
   dispatch-next:
