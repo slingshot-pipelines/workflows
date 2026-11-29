@@ -47,8 +47,8 @@ jobs:
         env:
           COMPONENT_INFO: ${{ steps.component-info.outputs.info }}
         run: |
-          # path defaults to the repository root
-          COMPONENT_PATH=$(echo "$COMPONENT_INFO" | jq -rc '.path // "."')
+          # path and tag-prefix defaults are applied by the component schema
+          COMPONENT_PATH=$(echo "$COMPONENT_INFO" | jq -rc '.path')
 
           # Glob matching everything under the module
           if [[ "$COMPONENT_PATH" == "." ]]; then
@@ -57,7 +57,7 @@ jobs:
             PATH_GLOB="${COMPONENT_PATH%/}/**"
           fi
 
-          TAG_PREFIX=$(echo "$COMPONENT_INFO" | jq -rc '.["tag-prefix"] // "v"')
+          TAG_PREFIX=$(echo "$COMPONENT_INFO" | jq -rc '.["tag-prefix"]')
 
           echo "path-glob=$PATH_GLOB" | tee -a "$GITHUB_OUTPUT"
           echo "tag-prefix=$TAG_PREFIX" | tee -a "$GITHUB_OUTPUT"
