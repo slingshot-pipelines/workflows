@@ -9,10 +9,10 @@ on:
         required: true
       TERRAFORM_VERSION:
         type: string
-        required: false
+        required: true
       TERRAGRUNT_VERSION:
         type: string
-        required: false
+        required: true
     secrets:
       WRITER_APP_CLIENT_ID:
         required: false
