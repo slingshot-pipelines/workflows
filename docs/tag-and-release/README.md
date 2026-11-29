@@ -14,11 +14,12 @@ call this workflow internally.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|     INPUT     |  TYPE   | REQUIRED | DEFAULT | DESCRIPTION |
-|---------------|---------|----------|---------|-------------|
-| FLOATING_TAGS | boolean |  false   | `false` |             |
-|   JOB_NAME    | string  |   true   |         |             |
-|  TAG_PREFIX   | string  |   true   |         |             |
+|     INPUT     |  TYPE   | REQUIRED | DEFAULT |                                         DESCRIPTION                                          |
+|---------------|---------|----------|---------|----------------------------------------------------------------------------------------------|
+| FLOATING_TAGS | boolean |  false   | `false` |                                                                                              |
+|   JOB_NAME    | string  |   true   |         |                                                                                              |
+|    RELEASE    | boolean |  false   | `true`  | Publish a GitHub release for the <br>tag. If false, the tag is <br>still created and pushed  |
+|  TAG_PREFIX   | string  |   true   |         |                                                                                              |
 
 <!-- AUTO-DOC-INPUT:END -->
 
