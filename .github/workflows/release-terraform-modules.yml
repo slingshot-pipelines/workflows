@@ -44,6 +44,19 @@ jobs:
         with:
           component: ${{ inputs.COMPONENT }}
       -
+        name: Check release flag
+        id: check-release
+        env:
+          COMPONENT_INFO: ${{ steps.component-info.outputs.info }}
+        run: |
+          # Releasing is on by default; only an explicit false opts out
+          RELEASE=$(echo "$COMPONENT_INFO" | jq -rc 'if .release == false then "false" else "true" end')
+          if [[ "$RELEASE" == "false" ]]; then
+            echo "Component '${{ inputs.COMPONENT }}' has release=false, skipping release"
+          fi
+
+          echo "release=$RELEASE" | tee -a "$GITHUB_OUTPUT"
+      -
         name: Extract modules path
         id: modules-dir
         env:
@@ -59,7 +72,7 @@ jobs:
       -
         uses: dorny/paths-filter@v4
         id: paths-filter
-        if: ${{ inputs.ALL != true }}
+        if: ${{ steps.check-release.outputs.release != 'false' && inputs.ALL != true }}
         with:
           list-files: json
           filters: |
@@ -68,7 +81,7 @@ jobs:
       -
         name: List all module files for bump
         id: list-all
-        if: ${{ inputs.ALL == true }}
+        if: ${{ steps.check-release.outputs.release != 'false' && inputs.ALL == true }}
         env:
           MODULES_DIR: ${{ steps.modules-dir.outputs.dir }}
         run: |
