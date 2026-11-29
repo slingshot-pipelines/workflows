@@ -9,8 +9,8 @@ Workflow definition: [check-terragrunt-infras.yml](https://github.com/slingshot-
 |       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
 |--------------------|--------|----------|---------|-------------|
 |     COMPONENTS     | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |   true   |         |             |
-| TERRAGRUNT_VERSION | string |   true   |         |             |
+| TERRAFORM_VERSION  | string |  false   |  latest |             |
+| TERRAGRUNT_VERSION | string |  false   |  latest |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 

@@ -21,8 +21,8 @@ than invoked directly.
 |       STACK        | string |   true   |         |                                                          The stack to deploy                                                           |
 |     STACKS_DIR     | string |   true   |         |                                                                                                                                        |
 |        TAG         | string |   true   |         |                                                                                                                                        |
-| TERRAFORM_VERSION  | string |  false   |         |                                                                                                                                        |
-| TERRAGRUNT_VERSION | string |  false   |         |                                                                                                                                        |
+| TERRAFORM_VERSION  | string |  false   |  latest |                                                                                                                                        |
+| TERRAGRUNT_VERSION | string |  false   |  latest |                                                                                                                                        |
 
 <!-- AUTO-DOC-INPUT:END -->
 
