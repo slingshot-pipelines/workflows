@@ -41,20 +41,24 @@ jobs:
         with:
           component: ${{ inputs.COMPONENT }}
       -
-        name: Extract module path and tag prefix
+        name: Extract module path glob and tag prefix
         id: component-fields
         env:
           COMPONENT_INFO: ${{ steps.component-info.outputs.info }}
         run: |
-          COMPONENT_PATH=$(echo "$COMPONENT_INFO" | jq -rc '.path // empty')
-          if [[ -z "$COMPONENT_PATH" ]]; then
-            >&2 echo "Error extracting component path"
-            exit 1
+          # path defaults to the repository root
+          COMPONENT_PATH=$(echo "$COMPONENT_INFO" | jq -rc '.path // "."')
+
+          # Glob matching everything under the module
+          if [[ "$COMPONENT_PATH" == "." ]]; then
+            PATH_GLOB='**'
+          else
+            PATH_GLOB="${COMPONENT_PATH%/}/**"
           fi
 
           TAG_PREFIX=$(echo "$COMPONENT_INFO" | jq -rc '.["tag-prefix"] // "v"')
 
-          echo "path=$COMPONENT_PATH" | tee -a "$GITHUB_OUTPUT"
+          echo "path-glob=$PATH_GLOB" | tee -a "$GITHUB_OUTPUT"
           echo "tag-prefix=$TAG_PREFIX" | tee -a "$GITHUB_OUTPUT"
       -
         uses: dorny/paths-filter@v4
@@ -62,7 +66,7 @@ jobs:
         with:
           filters: |
             module:
-              - '${{ steps.component-fields.outputs.path }}/**'
+              - '${{ steps.component-fields.outputs.path-glob }}'
 
   tag-and-push:
     needs: detect-changes

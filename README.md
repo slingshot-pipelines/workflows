@@ -972,7 +972,7 @@ No outputs.
 Workflow definition: [release-terraform-module.yml](https://github.com/slingshot-pipelines/workflows/blob/main/.github/workflows/release-terraform-module.yml)
 
 Tags and releases a single Terraform module component.
-When files under the component's path changed, it tags the module with a semver patch
+When files under the component's `path` (default: the repository root) changed, it tags the module with a semver patch
 release and floating major/minor tags via `tag-and-release`.
 The tag prefix comes from the component's optional `tag-prefix` field, which defaults to `v`.
 Use this workflow to publish new module versions that consumers can pin in their

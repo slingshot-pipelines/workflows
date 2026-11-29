@@ -41,7 +41,7 @@ jobs:
         name: Pick module dir
         id: pick-module-dir
         env:
-          MODULE_DIR: ${{ fromJSON(steps.components-info.outputs.info)[inputs.COMPONENT].path }}
+          MODULE_DIR: ${{ fromJSON(steps.components-info.outputs.info)[inputs.COMPONENT].path || '.' }}
         run: |
           if [[ -z "$MODULE_DIR" ]]; then
             >&2 echo "Error determining module directory"
