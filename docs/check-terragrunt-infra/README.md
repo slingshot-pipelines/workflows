@@ -13,14 +13,14 @@ planning.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE   | REQUIRED | DEFAULT |                                      DESCRIPTION                                      |
-|--------------------|---------|----------|---------|---------------------------------------------------------------------------------------|
-|        ALL         | boolean |  false   | `false` |                                                                                       |
-|  BUILD_CACHE_KEY   | string  |  false   |         | If set, the action will try <br>to restore a build cache using <br>the specified key  |
-|  BUILD_CACHE_PATH  | string  |  false   |         | If set, the action will try <br>to restore a build cache for <br>the specified path   |
-|     COMPONENT      | string  |   true   |         |                                                                                       |
-| TERRAFORM_VERSION  | string  |   true   |         |                                                                                       |
-| TERRAGRUNT_VERSION | string  |   true   |         |                                                                                       |
+|       INPUT        |  TYPE   | REQUIRED |  DEFAULT   |                                      DESCRIPTION                                      |
+|--------------------|---------|----------|------------|---------------------------------------------------------------------------------------|
+|        ALL         | boolean |  false   |  `false`   |                                                                                       |
+|  BUILD_CACHE_KEY   | string  |  false   |            | If set, the action will try <br>to restore a build cache using <br>the specified key  |
+|  BUILD_CACHE_PATH  | string  |  false   |            | If set, the action will try <br>to restore a build cache for <br>the specified path   |
+|     COMPONENT      | string  |   true   |            |                                                                                       |
+| TERRAFORM_VERSION  | string  |  false   | `"latest"` |                                                                                       |
+| TERRAGRUNT_VERSION | string  |  false   | `"latest"` |                                                                                       |
 
 <!-- AUTO-DOC-INPUT:END -->
 
