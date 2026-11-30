@@ -12,14 +12,14 @@ available during apply.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT |                                                              DESCRIPTION                                                               |
-|--------------------|--------|----------|---------|----------------------------------------------------------------------------------------------------------------------------------------|
-|     COMPONENT      | string |   true   |         |                                                                                                                                        |
-|    ENVIRONMENT     | string |   true   |         |                                                                                                                                        |
-|   SLACK_CHANNEL    | string |  false   |         | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
-|        TAG         | string |   true   |         |                                                                                                                                        |
-| TERRAFORM_VERSION  | string |   true   |         |                                                                                                                                        |
-| TERRAGRUNT_VERSION | string |   true   |         |                                                                                                                                        |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   |                                                              DESCRIPTION                                                               |
+|--------------------|--------|----------|------------|----------------------------------------------------------------------------------------------------------------------------------------|
+|     COMPONENT      | string |   true   |            |                                                                                                                                        |
+|    ENVIRONMENT     | string |   true   |            |                                                                                                                                        |
+|   SLACK_CHANNEL    | string |  false   |            | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
+|        TAG         | string |   true   |            |                                                                                                                                        |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |                                                                                                                                        |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |                                                                                                                                        |
 
 <!-- AUTO-DOC-INPUT:END -->
 

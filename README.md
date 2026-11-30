@@ -227,11 +227,11 @@ valid before deployment.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
-|--------------------|--------|----------|---------|-------------|
-|     COMPONENT      | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |   true   |         |             |
-| TERRAGRUNT_VERSION | string |   true   |         |             |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   | DESCRIPTION |
+|--------------------|--------|----------|------------|-------------|
+|     COMPONENT      | string |   true   |            |             |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |             |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -269,11 +269,11 @@ Workflow definition: [check-lambdas.yml](https://github.com/slingshot-pipelines/
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
-|--------------------|--------|----------|---------|-------------|
-|     COMPONENTS     | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |   true   |         |             |
-| TERRAGRUNT_VERSION | string |   true   |         |             |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   | DESCRIPTION |
+|--------------------|--------|----------|------------|-------------|
+|     COMPONENTS     | string |   true   |            |             |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |             |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -408,11 +408,11 @@ since the website files are uploaded by the infrastructure.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
-|--------------------|--------|----------|---------|-------------|
-|     COMPONENT      | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |   true   |         |             |
-| TERRAGRUNT_VERSION | string |   true   |         |             |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   | DESCRIPTION |
+|--------------------|--------|----------|------------|-------------|
+|     COMPONENT      | string |   true   |            |             |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |             |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -450,11 +450,11 @@ Workflow definition: [check-s3-websites.yml](https://github.com/slingshot-pipeli
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
-|--------------------|--------|----------|---------|-------------|
-|     COMPONENTS     | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |   true   |         |             |
-| TERRAGRUNT_VERSION | string |   true   |         |             |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   | DESCRIPTION |
+|--------------------|--------|----------|------------|-------------|
+|     COMPONENTS     | string |   true   |            |             |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |             |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -498,11 +498,11 @@ Use this workflow to catch module-level issues before the module is tagged and r
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
-|--------------------|--------|----------|---------|-------------|
-|     COMPONENT      | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |   true   |         |             |
-| TERRAGRUNT_VERSION | string |   true   |         |             |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   | DESCRIPTION |
+|--------------------|--------|----------|------------|-------------|
+|     COMPONENT      | string |   true   |            |             |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |             |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -546,11 +546,11 @@ Use this workflow to catch module-level issues before modules are tagged and rel
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
-|--------------------|--------|----------|---------|-------------|
-|     COMPONENT      | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |   true   |         |             |
-| TERRAGRUNT_VERSION | string |   true   |         |             |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   | DESCRIPTION |
+|--------------------|--------|----------|------------|-------------|
+|     COMPONENT      | string |   true   |            |             |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |             |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -595,14 +595,14 @@ planning.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE   | REQUIRED | DEFAULT |                                      DESCRIPTION                                      |
-|--------------------|---------|----------|---------|---------------------------------------------------------------------------------------|
-|        ALL         | boolean |  false   | `false` |                                                                                       |
-|  BUILD_CACHE_KEY   | string  |  false   |         | If set, the action will try <br>to restore a build cache using <br>the specified key  |
-|  BUILD_CACHE_PATH  | string  |  false   |         | If set, the action will try <br>to restore a build cache for <br>the specified path   |
-|     COMPONENT      | string  |   true   |         |                                                                                       |
-| TERRAFORM_VERSION  | string  |   true   |         |                                                                                       |
-| TERRAGRUNT_VERSION | string  |   true   |         |                                                                                       |
+|       INPUT        |  TYPE   | REQUIRED |  DEFAULT   |                                      DESCRIPTION                                      |
+|--------------------|---------|----------|------------|---------------------------------------------------------------------------------------|
+|        ALL         | boolean |  false   |  `false`   |                                                                                       |
+|  BUILD_CACHE_KEY   | string  |  false   |            | If set, the action will try <br>to restore a build cache using <br>the specified key  |
+|  BUILD_CACHE_PATH  | string  |  false   |            | If set, the action will try <br>to restore a build cache for <br>the specified path   |
+|     COMPONENT      | string  |   true   |            |                                                                                       |
+| TERRAFORM_VERSION  | string  |  false   | `"latest"` |                                                                                       |
+| TERRAGRUNT_VERSION | string  |  false   | `"latest"` |                                                                                       |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -645,11 +645,11 @@ Workflow definition: [check-terragrunt-infras.yml](https://github.com/slingshot-
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
-|--------------------|--------|----------|---------|-------------|
-|     COMPONENTS     | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |   true   |         |             |
-| TERRAGRUNT_VERSION | string |   true   |         |             |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   | DESCRIPTION |
+|--------------------|--------|----------|------------|-------------|
+|     COMPONENTS     | string |   true   |            |             |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |             |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -699,14 +699,14 @@ together.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT |                                                              DESCRIPTION                                                               |
-|--------------------|--------|----------|---------|----------------------------------------------------------------------------------------------------------------------------------------|
-|     COMPONENT      | string |   true   |         |                                                                                                                                        |
-|    ENVIRONMENT     | string |   true   |         |                                                                                                                                        |
-|   SLACK_CHANNEL    | string |  false   |         | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
-|        TAG         | string |   true   |         |                                                                                                                                        |
-| TERRAFORM_VERSION  | string |   true   |         |                                                                                                                                        |
-| TERRAGRUNT_VERSION | string |   true   |         |                                                                                                                                        |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   |                                                              DESCRIPTION                                                               |
+|--------------------|--------|----------|------------|----------------------------------------------------------------------------------------------------------------------------------------|
+|     COMPONENT      | string |   true   |            |                                                                                                                                        |
+|    ENVIRONMENT     | string |   true   |            |                                                                                                                                        |
+|   SLACK_CHANNEL    | string |  false   |            | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
+|        TAG         | string |   true   |            |                                                                                                                                        |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |                                                                                                                                        |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |                                                                                                                                        |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -759,14 +759,14 @@ Terragrunt `units` and `stacks`.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT |                                                              DESCRIPTION                                                               |
-|--------------------|--------|----------|---------|----------------------------------------------------------------------------------------------------------------------------------------|
-|     COMPONENT      | string |   true   |         |                                                                                                                                        |
-|    ENVIRONMENT     | string |   true   |         |                                                                                                                                        |
-|   SLACK_CHANNEL    | string |  false   |         | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
-|        TAG         | string |   true   |         |                                                                                                                                        |
-| TERRAFORM_VERSION  | string |   true   |         |                                                                                                                                        |
-| TERRAGRUNT_VERSION | string |   true   |         |                                                                                                                                        |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   |                                                              DESCRIPTION                                                               |
+|--------------------|--------|----------|------------|----------------------------------------------------------------------------------------------------------------------------------------|
+|     COMPONENT      | string |   true   |            |                                                                                                                                        |
+|    ENVIRONMENT     | string |   true   |            |                                                                                                                                        |
+|   SLACK_CHANNEL    | string |  false   |            | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
+|        TAG         | string |   true   |            |                                                                                                                                        |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |                                                                                                                                        |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |                                                                                                                                        |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -849,14 +849,14 @@ available during apply.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT |                                                              DESCRIPTION                                                               |
-|--------------------|--------|----------|---------|----------------------------------------------------------------------------------------------------------------------------------------|
-|     COMPONENT      | string |   true   |         |                                                                                                                                        |
-|    ENVIRONMENT     | string |   true   |         |                                                                                                                                        |
-|   SLACK_CHANNEL    | string |  false   |         | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
-|        TAG         | string |   true   |         |                                                                                                                                        |
-| TERRAFORM_VERSION  | string |   true   |         |                                                                                                                                        |
-| TERRAGRUNT_VERSION | string |   true   |         |                                                                                                                                        |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   |                                                              DESCRIPTION                                                               |
+|--------------------|--------|----------|------------|----------------------------------------------------------------------------------------------------------------------------------------|
+|     COMPONENT      | string |   true   |            |                                                                                                                                        |
+|    ENVIRONMENT     | string |   true   |            |                                                                                                                                        |
+|   SLACK_CHANNEL    | string |  false   |            | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
+|        TAG         | string |   true   |            |                                                                                                                                        |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |                                                                                                                                        |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |                                                                                                                                        |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -1136,17 +1136,17 @@ than invoked directly.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT |                                                              DESCRIPTION                                                               |
-|--------------------|--------|----------|---------|----------------------------------------------------------------------------------------------------------------------------------------|
-|  BUILD_CACHE_KEY   | string |  false   |         |                         If set, the action will try <br>to restore a build cache using <br>the specified key                           |
-|  BUILD_CACHE_PATH  | string |  false   |         |                          If set, the action will try <br>to restore a build cache for <br>the specified path                           |
-|     COMPONENT      | string |   true   |         |                                                                                                                                        |
-|   SLACK_CHANNEL    | string |  false   |         | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
-|       STACK        | string |   true   |         |                                                          The stack to deploy                                                           |
-|     STACKS_DIR     | string |   true   |         |                                                                                                                                        |
-|        TAG         | string |   true   |         |                                                                                                                                        |
-| TERRAFORM_VERSION  | string |  false   |         |                                                                                                                                        |
-| TERRAGRUNT_VERSION | string |  false   |         |                                                                                                                                        |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   |                                                              DESCRIPTION                                                               |
+|--------------------|--------|----------|------------|----------------------------------------------------------------------------------------------------------------------------------------|
+|  BUILD_CACHE_KEY   | string |  false   |            |                         If set, the action will try <br>to restore a build cache using <br>the specified key                           |
+|  BUILD_CACHE_PATH  | string |  false   |            |                          If set, the action will try <br>to restore a build cache for <br>the specified path                           |
+|     COMPONENT      | string |   true   |            |                                                                                                                                        |
+|   SLACK_CHANNEL    | string |  false   |            | If set (along with the SLACK_BOT_TOKEN secret), a Slack message <br>announcing the deployment result will be <br>sent to this channel  |
+|       STACK        | string |   true   |            |                                                          The stack to deploy                                                           |
+|     STACKS_DIR     | string |   true   |            |                                                                                                                                        |
+|        TAG         | string |   true   |            |                                                                                                                                        |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |                                                                                                                                        |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |                                                                                                                                        |
 
 <!-- AUTO-DOC-INPUT:END -->
 
@@ -1195,15 +1195,15 @@ than invoked directly.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT |                                      DESCRIPTION                                      |
-|--------------------|--------|----------|---------|---------------------------------------------------------------------------------------|
-|  BUILD_CACHE_KEY   | string |  false   |         | If set, the action will try <br>to restore a build cache using <br>the specified key  |
-|  BUILD_CACHE_PATH  | string |  false   |         | If set, the action will try <br>to restore a build cache for <br>the specified path   |
-|     COMPONENT      | string |   true   |         |                                                                                       |
-|       STACKS       | string |  false   | `"[]"`  |                             JSON array of stacks to plan                              |
-|     STACKS_DIR     | string |   true   |         |                                                                                       |
-| TERRAFORM_VERSION  | string |  false   |         |                                                                                       |
-| TERRAGRUNT_VERSION | string |  false   |         |                                                                                       |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   |                                      DESCRIPTION                                      |
+|--------------------|--------|----------|------------|---------------------------------------------------------------------------------------|
+|  BUILD_CACHE_KEY   | string |  false   |            | If set, the action will try <br>to restore a build cache using <br>the specified key  |
+|  BUILD_CACHE_PATH  | string |  false   |            | If set, the action will try <br>to restore a build cache for <br>the specified path   |
+|     COMPONENT      | string |   true   |            |                                                                                       |
+|       STACKS       | string |  false   |   `"[]"`   |                             JSON array of stacks to plan                              |
+|     STACKS_DIR     | string |   true   |            |                                                                                       |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |                                                                                       |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |                                                                                       |
 
 <!-- AUTO-DOC-INPUT:END -->
 

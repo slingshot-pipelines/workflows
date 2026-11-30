@@ -8,11 +8,13 @@ on:
         required: true
         type: string
       TERRAGRUNT_VERSION:
-        required: false
         type: string
+        required: false
+        default: latest
       TERRAFORM_VERSION:
-        required: false
         type: string
+        required: false
+        default: latest
       TAG:
         required: true
         type: string

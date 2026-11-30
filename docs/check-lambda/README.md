@@ -12,11 +12,11 @@ valid before deployment.
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
 
-|       INPUT        |  TYPE  | REQUIRED | DEFAULT | DESCRIPTION |
-|--------------------|--------|----------|---------|-------------|
-|     COMPONENT      | string |   true   |         |             |
-| TERRAFORM_VERSION  | string |   true   |         |             |
-| TERRAGRUNT_VERSION | string |   true   |         |             |
+|       INPUT        |  TYPE  | REQUIRED |  DEFAULT   | DESCRIPTION |
+|--------------------|--------|----------|------------|-------------|
+|     COMPONENT      | string |   true   |            |             |
+| TERRAFORM_VERSION  | string |  false   | `"latest"` |             |
+| TERRAGRUNT_VERSION | string |  false   | `"latest"` |             |
 
 <!-- AUTO-DOC-INPUT:END -->
 
