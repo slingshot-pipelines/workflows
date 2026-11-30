@@ -139,7 +139,8 @@ jobs:
       - build-matrix
       - lint
     if: ${{ (needs.build-matrix.outputs.changes || '') != '[]' }}
-    uses: slingshot-pipelines/workflows/.github/workflows/terragrunt-plan.yml@terragrunt-plan/v0
+    # TEMP: validation branch only. Never merge; the released ref is @terragrunt-plan/v0.
+    uses: slingshot-pipelines/workflows/.github/workflows/terragrunt-plan.yml@claude/quirky-allen-y0aick-validate
     with:
       COMPONENT: ${{ inputs.COMPONENT }}
       TERRAGRUNT_VERSION: ${{ inputs.TERRAGRUNT_VERSION }}

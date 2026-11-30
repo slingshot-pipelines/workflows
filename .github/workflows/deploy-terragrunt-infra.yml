@@ -79,7 +79,8 @@ jobs:
   apply:
     needs: [parse-component-info]
     name: (${{ inputs.COMPONENT }}) terragrunt-apply
-    uses: slingshot-pipelines/workflows/.github/workflows/terragrunt-apply.yml@terragrunt-apply/v1
+    # TEMP: validation branch only. Never merge; the released ref is @terragrunt-apply/v1.
+    uses: slingshot-pipelines/workflows/.github/workflows/terragrunt-apply.yml@claude/quirky-allen-y0aick-validate
     with:
       COMPONENT: ${{ inputs.COMPONENT }}
       STACK: ${{ inputs.ENVIRONMENT }}
