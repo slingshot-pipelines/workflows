@@ -8,6 +8,9 @@ build cache, and runs `terragrunt stack run apply`.
 This is a low-level building block typically called by `deploy-terragrunt-infra` rather
 than invoked directly.
 
+The apply job sets its GitHub [`environment`](https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment) to the `STACK` input, so
+protection rules and environment secrets apply.
+
 ## Inputs
 
 <!-- AUTO-DOC-INPUT:START - Do not remove or modify this section -->
