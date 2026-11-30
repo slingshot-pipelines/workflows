@@ -71,6 +71,7 @@ jobs:
   terragrunt-apply:
     runs-on: ubuntu-latest
     name: (${{ inputs.COMPONENT }}) terragrunt-apply (${{ inputs.STACK }})
+    environment: ${{ inputs.STACK }}
     steps:
       -
         uses: actions/checkout@v7
