@@ -29,6 +29,12 @@ on:
         required: false
       READER_APP_PRIVATE_KEY:
         required: false
+      TERRAFORM_GITHUB_APP_ID:
+        required: false
+      TERRAFORM_GITHUB_APP_INSTALLATION_ID:
+        required: false
+      TERRAFORM_GITHUB_APP_PRIVATE_KEY:
+        required: false
       SLACK_BOT_TOKEN:
         required: false
         description: If set (along with the SLACK_CHANNEL input), a Slack message announcing the deployment result will be sent
@@ -87,4 +93,7 @@ jobs:
     secrets:
       READER_APP_CLIENT_ID: ${{ secrets.READER_APP_CLIENT_ID }}
       READER_APP_PRIVATE_KEY: ${{ secrets.READER_APP_PRIVATE_KEY }}
+      TERRAFORM_GITHUB_APP_ID: ${{ secrets.TERRAFORM_GITHUB_APP_ID }}
+      TERRAFORM_GITHUB_APP_INSTALLATION_ID: ${{ secrets.TERRAFORM_GITHUB_APP_INSTALLATION_ID }}
+      TERRAFORM_GITHUB_APP_PRIVATE_KEY: ${{ secrets.TERRAFORM_GITHUB_APP_PRIVATE_KEY }}
       SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}

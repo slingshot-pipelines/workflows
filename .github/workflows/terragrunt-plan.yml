@@ -38,6 +38,15 @@ on:
       READER_APP_PRIVATE_KEY:
         required: false
         description: The private key of the GitHub App used to read from private repositories
+      TERRAFORM_GITHUB_APP_ID:
+        required: false
+        description: The ID of the GitHub App used to authenticate Terraform's GitHub provider
+      TERRAFORM_GITHUB_APP_INSTALLATION_ID:
+        required: false
+        description: The installation ID of the GitHub App used to authenticate Terraform's GitHub provider
+      TERRAFORM_GITHUB_APP_PRIVATE_KEY:
+        required: false
+        description: The private key (PEM contents) of the GitHub App used to authenticate Terraform's GitHub provider
 
 permissions:
   contents: read
@@ -145,6 +154,11 @@ jobs:
         env:
           PIPELINE_PROJECT: ${{ steps.extract-component-project.outputs.project }}
           PIPELINE_COMPONENT: ${{ inputs.COMPONENT }}
+          GITHUB_OWNER: ${{ github.repository_owner }}
+          GITHUB_AUTH_MODE: ${{ secrets.TERRAFORM_GITHUB_APP_ID != '' && 'app' || '' }}
+          GITHUB_APP_ID: ${{ secrets.TERRAFORM_GITHUB_APP_ID }}
+          GITHUB_APP_INSTALLATION_ID: ${{ secrets.TERRAFORM_GITHUB_APP_INSTALLATION_ID }}
+          GITHUB_APP_PEM_FILE: ${{ secrets.TERRAFORM_GITHUB_APP_PRIVATE_KEY }}
           TG_LOG_CUSTOM_FORMAT: "%level(case=upper,width=6,color=preset,suffix=' ')%prefix(path=short-relative,color=gradient,prefix='[',suffix='] ')%msg(path=relative)"
         with:
           working-directory: ${{ inputs.STACKS_DIR }}/${{ matrix.STACK }}
