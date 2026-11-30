@@ -9,7 +9,8 @@ This is a low-level building block typically called by `deploy-terragrunt-infra`
 than invoked directly.
 
 The apply job sets its GitHub [`environment`](https://docs.github.com/en/actions/deployment/targeting-different-environments/using-environments-for-deployment) to the `STACK` input, so
-protection rules and environment secrets apply.
+protection rules and environment secrets apply, and the AWS OIDC `sub` claim becomes
+`repo:<owner>/<repo>:environment:<STACK>`.
 
 ## Inputs
 
